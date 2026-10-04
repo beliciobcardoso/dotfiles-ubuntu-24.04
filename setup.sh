@@ -91,6 +91,7 @@ done
 DIRS=(
     claude/skills/coolify:.claude/skills/coolify
     claude/local-shortcuts:.claude/local-shortcuts
+    claude/repo-index:.claude/repo-index
 )
 
 for entry in "${DIRS[@]}"; do
