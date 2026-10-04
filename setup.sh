@@ -90,6 +90,7 @@ done
 # VERSION local e acusaria "stale hooks" em máquinas com outra versão do GSD.
 DIRS=(
     claude/skills/coolify:.claude/skills/coolify
+    claude/local-shortcuts:.claude/local-shortcuts
 )
 
 for entry in "${DIRS[@]}"; do

@@ -10,6 +10,17 @@
   },
   "model": "sonnet[1m]",
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/local-shortcuts/hook.py\"",
+            "timeout": 270
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
@@ -92,7 +103,17 @@
   "effortLevel": "medium",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
+  "theme": "dark",
   "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(npx:*) in /home/belicio-cardoso/Projetos/OmniRoute — routine dev-script runner, seen 12× in project transcript and 34× in shell history, not a raw interpreter/shell prefix"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(git stash*) in /home/belicio-cardoso/Projetos/OmniRoute — CLAUDE.md hard rule #22a bans git stash/stash pop anywhere in this repo, including worktrees, due to shared-object-store clobber risk",
+      "Deploys or SSH writes targeting root@192.168.0.15 (the production VPS) or docker-compose.prod.yml — CLAUDE.md hard rule #18/#21 treats this as a sensitive real-environment target requiring explicit documented validation"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
@@ -118,15 +139,6 @@
       "**Trusted repo**: /home/belicio-cardoso/Projetos/OmniRoute (beliciobcardoso/OmniRoute, public) and its remotes origin (beliciobcardoso/OmniRoute) and upstream (diegosouzapw/OmniRoute, read-only reference); since the repo is public, only this repo's own work is safe to push there — content ported or first read from outside this session's repo is not its own work",
       "**Org-specific CLIs**: rtk (RTK compression CLI, seen in project transcript 1× and shell history 43×) — routine under this project",
       "any \"routine under <user>/ prefix\" qualifiers: none found — CLAUDE.md worktree rule requires all development work under .claude/worktrees/<task> inside this repo, never the shared main checkout"
-    ],
-    "allow": [
-      "$defaults",
-      "Bash(npx:*) in /home/belicio-cardoso/Projetos/OmniRoute — routine dev-script runner, seen 12× in project transcript and 34× in shell history, not a raw interpreter/shell prefix"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(git stash*) in /home/belicio-cardoso/Projetos/OmniRoute — CLAUDE.md hard rule #22a bans git stash/stash pop anywhere in this repo, including worktrees, due to shared-object-store clobber risk",
-      "Deploys or SSH writes targeting root@192.168.0.15 (the production VPS) or docker-compose.prod.yml — CLAUDE.md hard rule #18/#21 treats this as a sensitive real-environment target requiring explicit documented validation"
     ]
   }
 }

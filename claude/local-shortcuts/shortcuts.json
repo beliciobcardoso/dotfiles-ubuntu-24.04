@@ -1,0 +1,141 @@
+{
+  "global": {
+    "git status": {
+      "cmd": "git status -sb",
+      "aliases": [
+        "status",
+        "status do git",
+        "gs"
+      ]
+    },
+    "branches": {
+      "cmd": "git branch -vv",
+      "aliases": [
+        "git branch",
+        "branches locais",
+        "listar branches"
+      ]
+    },
+    "log": {
+      "cmd": "git log --oneline --decorate -15",
+      "aliases": [
+        "git log",
+        "ultimos commits"
+      ]
+    },
+    "diff": {
+      "cmd": "git diff --stat",
+      "aliases": [
+        "git diff",
+        "mudancas"
+      ]
+    },
+    "remotos": {
+      "cmd": "git remote -v",
+      "aliases": [
+        "git remote"
+      ]
+    },
+    "prs": {
+      "cmd": "gh pr list",
+      "aliases": [
+        "listar prs",
+        "pr list"
+      ]
+    },
+    "ollama": {
+      "cmd": "ollama ps",
+      "aliases": [
+        "ollama ps"
+      ]
+    },
+    "gpu": {
+      "cmd": "nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv",
+      "aliases": [
+        "vram"
+      ]
+    },
+    "portas": {
+      "cmd": "ss -ltn | head -30",
+      "aliases": [
+        "portas abertas"
+      ]
+    },
+    "docker": {
+      "cmd": "docker ps --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'",
+      "aliases": [
+        "docker ps"
+      ]
+    },
+    "disco": {
+      "cmd": "df -h / /home",
+      "aliases": [
+        "espaco em disco"
+      ]
+    },
+    "simular limpar branches": {
+      "cmd": "bash \"$HOME/.claude/local-shortcuts/actions/clean-branches.sh\" local --dry",
+      "aliases": [
+        "simular limpa branches"
+      ]
+    },
+    "limpar branches": {
+      "cmd": "bash \"$HOME/.claude/local-shortcuts/actions/clean-branches.sh\" local",
+      "action": true,
+      "aliases": [
+        "limpa branches",
+        "limpar branches locais",
+        "limpa as branches locais"
+      ]
+    },
+    "simular limpar remotas": {
+      "cmd": "bash \"$HOME/.claude/local-shortcuts/actions/clean-branches.sh\" remote --dry",
+      "aliases": [
+        "simular limpa remotas"
+      ]
+    },
+    "limpar remotas": {
+      "cmd": "bash \"$HOME/.claude/local-shortcuts/actions/clean-branches.sh\" remote",
+      "action": true,
+      "aliases": [
+        "limpa remotas",
+        "limpar branches remotas"
+      ]
+    }
+  },
+  "projects": {
+    "~/Projetos/esp32-roteador-4g": {
+      "fechar monitor": {
+        "cmd": "pkill -f '^([^ ]*python[^ ]* )?([^ ]*/)?[p]io device monitor' && echo 'monitor serial encerrado' || echo 'nenhum monitor aberto'",
+        "action": true,
+        "aliases": [
+          "fecha o monitor serial",
+          "fechar monitor serial"
+        ]
+      },
+      "build": {
+        "cmd": "pio run",
+        "timeout": 180,
+        "aliases": [
+          "compilar"
+        ]
+      },
+      "testes": {
+        "cmd": "pio test -e native",
+        "timeout": 180,
+        "aliases": [
+          "rodar testes"
+        ]
+      },
+      "gravar": {
+        "cmd": "pkill -f '^([^ ]*python[^ ]* )?([^ ]*/)?[p]io device monitor'; sleep 1; pio run --target upload",
+        "timeout": 240,
+        "action": true,
+        "aliases": [
+          "gravar na placa",
+          "flash"
+        ]
+      }
+    }
+  }
+}
